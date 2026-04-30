@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+/* ── Base ── */
+html, body, [class*="css"] {
+    font-family: 'DM Mono', monospace;
+    background-color: #0e0e0f;
+    color: #e8e4dc;
+}
+
+/* ── Hide default Streamlit chrome ── */
+#MainMenu, footer { visibility: hidden; }
+header { visibility: hidden; }
+/* Keep the sidebar collapse/expand toggle always visible */
+[data-testid="collapsedControl"],
+button[kind="header"],
+section[data-testid="stSidebar"] > div > button {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    color: #c8b98a !important;
+}
+[data-testid="stSidebarCollapseButton"] {
+    display: none;            
+}
+.block-container { padding-top: 2rem; padding-bottom: 2rem; }
+
+/* ── Sidebar ── */
+[data-testid="stSidebar"] {
+    background: #141416;
+    border-right: 1px solid #2a2a2e;
+}
+[data-testid="stSidebar"] > div:first-child { padding: 2rem 1.5rem; }
+
+/* ── Logo / title in sidebar ── */
+.logo-area {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #2a2a2e;
+}
+.logo-glyph {
+    font-size: 2.4rem;
+    color: #c8b98a;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+.logo-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: #e8e4dc;
+    margin-top: 0.3rem;
+    letter-spacing: -0.5px;
+}
+.logo-sub {
+    font-size: 0.65rem;
+    color: #6b6b72;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+}
+
+/* ── Upload zone ── */
+[data-testid="stFileUploader"] {
+    background: #1a1a1e !important;
+    border: 1px dashed #3a3a42 !important;
+    border-radius: 8px !important;
+    transition: border-color 0.2s;
+}
+[data-testid="stFileUploader"]:hover {
+    border-color: #c8b98a !important;
+}
+[data-testid="stFileUploader"] label { color: #9999a6 !important; font-size: 0.8rem !important; }
+
+/* ── Process button ── */
+.stButton > button {
+    width: 100%;
+    background: #c8b98a;
+    color: #0e0e0f;
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+}
+.stButton > button:hover {
+    background: #d9caa0;
+    transform: translateY(-1px);
+}
+.stButton > button:active { transform: translateY(0); }
+
+/* ── Status badges ── */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    margin-top: 0.75rem;
+}
+.status-ready   { background: #1a2e1a; color: #5cba5c; border: 1px solid #2d4a2d; }
+.status-pending { background: #2a2a1a; color: #b8a84a; border: 1px solid #4a4a2a; }
+.status-info    { background: #1a1e2a; color: #6a8fc8; border: 1px solid #2a3050; }
+
+/* ── Main area header ── */
+.main-header {
+    margin-bottom: 2rem;
+}
+.main-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    color: #e8e4dc;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+.main-title em { color: #c8b98a; font-style: italic; }
+.main-subtitle {
+    font-size: 0.75rem;
+    color: #6b6b72;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, #2a2a2e, transparent);
+    margin: 1.5rem 0;
+}
+
+/* ── Chat messages ── */
+.msg-wrapper {
+    margin-bottom: 1.5rem;
+}
+.msg-user {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.25rem;
+}
+.msg-user .bubble {
+    background: #1e1e24;
+    border: 1px solid #2e2e38;
+    border-radius: 12px 12px 2px 12px;
+    padding: 0.8rem 1.1rem;
+    max-width: 70%;
+    font-size: 0.85rem;
+    color: #e8e4dc;
+    line-height: 1.6;
+}
+.msg-assistant .bubble {
+    background: #161618;
+    border: 1px solid #252528;
+    border-left: 3px solid #c8b98a;
+    border-radius: 2px 12px 12px 12px;
+    padding: 0.9rem 1.1rem;
+    max-width: 80%;
+    font-size: 0.85rem;
+    color: #d0ccC4;
+    line-height: 1.7;
+}
+.msg-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4a4a52;
+    margin-bottom: 0.3rem;
+}
+.msg-label-right { text-align: right; }
+
+/* ── Chat input ── */
+.stChatInput > div {
+    background: #141416 !important;
+    border: 1px solid #2a2a2e !important;
+    border-radius: 8px !important;
+}
+.stChatInput textarea {
+    color: #e8e4dc !important;
+    font-family: 'DM Mono', monospace !important;
+    font-size: 0.85rem !important;
+    background: transparent !important;
+}
+
+/* ── Empty state ── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #3a3a42;
+}
+.empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-text { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ── Info pills (doc info) ── */
+.info-pill {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: #1a1a1e;
+    border: 1px solid #2a2a2e;
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    margin: 0.2rem;
+    color: #7a7a82;
+}
+.info-pill span { color: #c8b98a; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 2px; }
